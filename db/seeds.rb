@@ -1,8 +1,15 @@
-676.times do
+require "csv"
+
+Product.destroy_all
+Category.destroy_all
+
+CSV.foreach(Rails.root.join("db/products.csv"), headers: true) do |row|
+  category = Category.find_or_create_by!(name: row["category"])
   Product.create!(
-    title: Faker::Commerce.product_name,
-    description: "A great product",
-    price: Faker::Commerce.price,
-    stock_quantity: Faker::Number.between(from: 0, to: 500)
+    title: row["name"],
+    description: row["description"],
+    price: row["price"],
+    stock_quantity: row["stock quantity"],
+    category_id: category.id
   )
 end
